@@ -1,4 +1,6 @@
 import json
+import re
+from pathlib import Path
 
 import pytest
 from hypothesis import given
@@ -108,7 +110,7 @@ def test_other_keys_are_left_alone(text):
 @pytest.mark.parametrize(
     "text",
     [None, "", "x", "for holding.", "Please continue to hold.", "Hello, thanks for holding, how can I help?",
-     "Dial 9-1-1 to stay on the line", "Press 12 to stay on the line"],
+     "Or star to stay on the line", "Dial 9-1-1 to stay on the line", "Press 12 to stay on the line"],
 )  # fmt: skip
 def test_no_instruction_means_no_reply(text):
     decision = resolve_prompt(text, model_says("press", "1"))
@@ -188,6 +190,26 @@ def test_a_model_cannot_change_a_clear_prompt():
     assert answer("Press 1 for sales or press 2 to keep holding.", model_says("press", "1")) == "press 2"
 
 
+# Made-up recordings with the right answer. Most were written by someone who had not seen the code.
+PROMPTS = [
+    line.split("\t") for line in (Path(__file__).parent / "data" / "prompts.tsv").read_text().splitlines()
+]
+
+
+def test_no_recording_gets_a_wrong_answer():
+    """Sending nothing is allowed here, because some wordings are too unusual to be sure about."""
+    right = total = 0
+    for expected, prompt in PROMPTS:
+        for text in (prompt, re.sub(r"[.,;:?!]", "", prompt).lower()):
+            given = answer(text) or "none"
+            # "Say yes or press 1" takes either.
+            takes_either = expected != "none" and given.startswith("say") and given in text.lower()
+            assert given in (expected, "none") or takes_either, text
+            right += given == expected
+            total += 1
+    assert right / total > 0.85
+
+
 # --- Properties: whatever the prompt and whatever the model says ---
 
 STAY = ["to stay on the line", "to keep your place", "to continue holding", "if you are still waiting"]
@@ -258,7 +280,8 @@ def test_a_reply_is_always_something_the_prompt_said(text, model_reply):
         return
     names = {reply.value, KEY_WORDS.get(reply.value, reply.value)}
     names |= {"1": {"any key"}, "*": {"star"}, "yes": {"yeah"}}.get(reply.value, set())
-    verbs = ["press", "enter", "press the", "enter the"] if reply.action is Action.PRESS else ["say"]
+    # "Press 1 for billing or 2 to keep holding" also asks for 2.
+    verbs = ["press", "enter", "press the", "enter the", "or"] if reply.action is Action.PRESS else ["say"]
     assert any(f"{verb} {name}" in text for verb in verbs for name in names)
 
 

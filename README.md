@@ -140,9 +140,11 @@ Some queues ask "press 1 to stay on the line" and drop callers who do not answer
 
 The words decide first. The code tries every way to pair the keys in the prompt with the descriptions around them. It answers only if every believable pairing agrees.
 
-A language model may help when they disagree. It does not get to write the answer. The code lists the options that could mean "stay", and the model can only pick one of those. It cannot add a key or word that the prompt did not say, and it cannot pick an option that may leave the queue. A model that is wrong, confused or misled by something said on the line can at worst pick another option from that short list, or none.
+There are endless ways to offer a callback ("hold your place and we'll give you a buzz"), so a list of them is never complete. A description only counts as "stay" when all of its words are known to go with staying. One unknown word makes the prompt unclear.
 
-Property-based tests check this with generated menus and arbitrary model answers. They cover the phrasings the generator knows. A recording that describes a callback in words the code does not know could still get past it.
+A language model may help when a prompt is unclear. It does not get to write the answer. The code lists the options that could mean "stay", and the model can only pick one of those. It cannot add a key or word that the prompt did not say, and it cannot pick an option that is known to leave the queue. A model that is wrong, confused or misled by something said on the line can at worst pick another option from that short list, or none.
+
+Property-based tests check this with generated menus and arbitrary model answers. Another test runs 889 made-up recordings, most of them written without seeing the code, and allows no wrong answer. Real recordings can still find a gap, and on an unclear prompt a model can still pick a wrong option from the list.
 
 ## Limits
 
