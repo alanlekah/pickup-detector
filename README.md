@@ -31,12 +31,12 @@ flowchart TD
     I --> K[A person is on the line]
 ```
 
-No signal decides alone:
+The signals check each other:
 
 - **Words** can overrule the classifier. A queue message, a jingle or a voice bot is never a person, even if it sounds live.
-- **Silence, then speech** is what a pickup sounds like. One clip is enough, unless a voice bot spoke moments before.
+- **Silence, then speech** is what a pickup sounds like. One clip is enough, unless it is very short or a voice bot spoke moments before.
 - **Speech straight after music** needs a "live" verdict and one more reason: a greeting, a second live clip, or a long time on hold.
-- **"Hello?"** counts when it comes twice within 20 seconds or right after a live-sounding clip. A single one does not, because adverts say hello too.
+- **"Hello?"** counts when it comes twice within 20 seconds, right after a live-sounding clip, or after a silence with a "live" verdict. Otherwise one is not enough, because adverts say hello too.
 - **With no verdict**, because there is no classifier or it failed, the words, the silence and the time on hold decide.
 
 | Module | What it does |
