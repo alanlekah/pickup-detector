@@ -144,7 +144,7 @@ There are endless ways to offer a callback ("hold your place and we'll give you 
 
 A language model may help when a prompt is unclear. It does not get to write the answer. The code lists the options that could mean "stay", and the model can only pick one of those. It cannot add a key or word that the prompt did not say, and it cannot pick an option that is known to leave the queue. A model that is wrong, confused or misled by something said on the line can at worst pick another option from that short list, or none.
 
-Property-based tests check this with generated menus and arbitrary model answers. Another test runs 889 made-up recordings, most of them written without seeing the code, and allows no wrong answer. Real recordings can still find a gap, and on an unclear prompt a model can still pick a wrong option from the list.
+Property-based tests check this with generated menus and arbitrary model answers. Another test runs 1,050 made-up recordings, most of them written without seeing the code, and allows no wrong answer. Real recordings can still find a gap, and on an unclear prompt a model can still pick a wrong option from the list.
 
 ## Limits
 

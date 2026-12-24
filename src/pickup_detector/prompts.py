@@ -195,7 +195,8 @@ _STAYING_WORDS = re.compile(
 )
 # And those that say who the caller waits for: "to stay on the line | for the next agent".
 _WAITED_FOR = re.compile(rf"(?:connected|first|live|member|next|available|speak|talk|team|{_STAFF})")
-_NEXT_IN_TURN = re.compile(rf"(?:.* )?(?:next|available)(?: \w+){{0,5}}|(?:\w+ ){{0,4}}{_STAFF}")
+# "The next available customer care agent", but not "the next available appointment".
+_NEXT_IN_TURN = re.compile(rf"(?:\w+ ){{0,6}}(?:next|available|{_STAFF})")
 _SEPARATOR = re.compile(r"([.;?!]|,|\band\b|\bor\b)", re.IGNORECASE)
 
 # Pairings times the keys and phrases in each: about 25 ms of work.

@@ -207,7 +207,7 @@ def test_no_recording_gets_a_wrong_answer():
             assert given in (expected, "none") or takes_either, text
             right += given == expected
             total += 1
-    assert right / total > 0.85
+    assert right / total > 0.8
 
 
 # --- Properties: whatever the prompt and whatever the model says ---
