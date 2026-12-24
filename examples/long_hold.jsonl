@@ -1,0 +1,8 @@
+{"start": 3.1, "end": 9.8, "transcript": "Thank you for calling Acme Internet. All of our agents are busy at the moment.", "verdict": "automated"}
+{"start": 64.2, "end": 69.0, "transcript": "Thank you for holding. Please stay on the line for the next available agent.", "verdict": "live"}
+{"start": 101.5, "end": 103.9, "transcript": "Faster than ever, faster than ever.", "verdict": "live"}
+{"start": 131.7, "end": 133.3, "silence_before": 2.1, "transcript": "Thank you for holding.", "verdict": "live"}
+{"start": 134.0, "end": 138.2, "transcript": "Your call will be answered in the order it was received.", "verdict": "automated"}
+{"start": 171.0, "end": 171.9, "transcript": "Hello.", "verdict": "live"}
+{"start": 204.4, "end": 209.3, "transcript": "Thank you for holding. Please stay on the line for the next available agent.", "verdict": "unknown"}
+{"start": 246.8, "end": 250.1, "silence_before": 0.9, "transcript": "Hi, thanks for holding, this is Robin. How can I help you?", "verdict": "live"}

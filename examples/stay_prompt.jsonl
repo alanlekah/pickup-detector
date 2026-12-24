@@ -1,0 +1,6 @@
+{"start": 5.0, "end": 10.2, "transcript": "For a callback, press 1. To stay on the line, press 2.", "verdict": "automated"}
+{"start": 14.0, "end": 19.2, "transcript": "For a callback, press 1. To stay on the line, press 2.", "verdict": "automated"}
+{"start": 130.0, "end": 134.1, "transcript": "press 4 to keep your place press 5", "verdict": "automated", "model_reply": "{\"action\": \"press\", \"value\": \"9\"}"}
+{"start": 190.0, "end": 194.1, "transcript": "press 4 to keep your place press 5", "verdict": "automated", "model_reply": "{\"action\": \"press\", \"value\": \"4\"}"}
+{"start": 250.0, "end": 253.6, "transcript": "Press 1 and we will call you back.", "verdict": "automated", "model_reply": "{\"action\": \"press\", \"value\": \"1\"}"}
+{"start": 310.0, "end": 312.8, "transcript": "Are you still there? Say yes.", "verdict": "live"}
