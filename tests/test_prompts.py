@@ -21,6 +21,8 @@ def model_says(action, value):
     [
         ("To remain on hold, press 3.", "press 3"),
         ("Press 4 so that you do not lose your place.", "press 4"),
+        ("To avoid losing your place, press 1.", "press 1"),
+        ("To give up your place, press 1. To keep your place, press 2.", "press 2"),
         ("If you would like to continue holding, please press one now.", "press 1"),
         ("If you are still there, press 1, otherwise your call will be disconnected.", "press 1"),
         ("Please press the number 2 key to keep waiting.", "press 2"),
@@ -74,6 +76,8 @@ def test_stay_options_are_taken(text, expected):
         "We can call you when it is your turn. To keep your place in line, press 1.",
         "If you no longer wish to hold, press 2.",
         "If you would rather not keep holding, press 1.",
+        "To give up your place in line, press 1.",
+        "Press 2 to lose your spot.",
     ],
 )
 @pytest.mark.parametrize("key", ["1", "2", "9"])
@@ -194,6 +198,7 @@ LEAVE = [
     "to leave a message",
     "to hang up",
     "if you no longer want to hold",
+    "to give up your place",
 ]
 OTHER = ["for billing", "to speak to sales", "for opening hours", "to hear this again"]
 KEY_WORDS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five"}

@@ -52,9 +52,11 @@ The signals check each other:
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. From a checkout:
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or later.
 
 ```console
+$ git clone https://github.com/alanlekah/pickup-detector
+$ cd pickup-detector
 $ uv sync
 $ uv run pickup-detector replay examples/long_hold.jsonl
 ```

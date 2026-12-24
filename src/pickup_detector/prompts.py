@@ -77,6 +77,8 @@ _LEAVE = any_of(
     r"opt(?:ing)? out",
     r"cancel",
     r"(?:leave|exit) (?:the|this) (?:queue|line)",
+    r"(?<!not )(?<!n't )(?<!never )(?<!avoid )(?<!without )"
+    r"(?:los(?:e|ing)|giv(?:e|ing) up|forfeit(?:ing)?) (?:your |the )?(?:place|spot)",
     r"another time",
     r"(?:call|try) (?:us )?(?:again|later)",
     r"(?:no longer|not|cannot|\w+n't|stop|without|instead of|rather than) (?:\w+ ){0,3}?"
